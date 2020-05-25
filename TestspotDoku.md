@@ -18,9 +18,9 @@ Vary: Origin
 Vary: Access-Control-Request-Method
 Vary: Access-Control-Request-Headers
 Content-Type: application/json;charset=UTF-8
-Content-Length: 452
+Content-Length: 983
 
-[{"featId":"5ecb8da9fc8ea678ebbeae3e","title":"otherFeature","description":"we want the app to do something special","appId":"appid_appName","appName":"appName","scenarios":[{"id":null,"name":"scenario1","description":"scenario1 for userstory: User A wants to do this, becoause of some reasons"},{"id":null,"name":"scenario2","description":"scenario1 for userstory: User A wants to do this, becoause of some reasons"}],"id":"5ecb8da9fc8ea678ebbeae3e"}]
+[{"featId":"5ecbddbb4c8360748494073c","title":"otherFeature","description":"we want the app to do something special","appId":"appid_appName","appName":"appName","scenarios":[{"id":"otherFeature_scenario1","name":"scenario1","description":"scenario1 for userstory: User A wants to do this, becoause of some reasons"},{"id":"otherFeature_scenario2","name":"scenario2","description":"scenario1 for userstory: User A wants to do this, becoause of some reasons"}],"id":"5ecbddbb4c8360748494073c"},{"featId":"5ecbe191c9919b77e1046473","title":"firstFeature","description":"we want the app to do something special","appId":"appid_appName","appName":"appName","scenarios":[{"id":"firstFeature_scenario1","name":"scenario1","description":"scenario1 for userstory: User A wants to do this, becoause of some reasons"},{"id":"firstFeature_scenario2","name":"scenario2","description":"scenario1 for userstory: User A wants to do this, becoause of some reasons"}],"id":"5ecbe191c9919b77e1046473"}]
 ```
 
 # Get features information and scenarios by its ID
@@ -39,7 +39,7 @@ Content-Length: 452
 ## Request
 
 ``` http
-GET /api/feature/5ecb8e0530741310ba5f61b9 HTTP/1.1
+GET /api/feature/5ecbe192c9919b77e1046474 HTTP/1.1
 Host: localhost:8080
 ```
 
@@ -51,7 +51,7 @@ Vary: Origin
 Vary: Access-Control-Request-Method
 Vary: Access-Control-Request-Headers
 Content-Type: application/json;charset=UTF-8
-Content-Length: 450
+Content-Length: 490
 
-{"featId":"5ecb8e0530741310ba5f61b9","title":"otherFeature","description":"we want the app to do something special","appId":"appid_appName","appName":"appName","scenarios":[{"id":null,"name":"scenario1","description":"scenario1 for userstory: User A wants to do this, becoause of some reasons"},{"id":null,"name":"scenario2","description":"scenario1 for userstory: User A wants to do this, becoause of some reasons"}],"id":"5ecb8e0530741310ba5f61b9"}
+{"featId":"5ecbe192c9919b77e1046474","title":"otherFeature","description":"we want the app to do something special","appId":"appid_appName","appName":"appName","scenarios":[{"id":"otherFeature_scenario1","name":"scenario1","description":"scenario1 for userstory: User A wants to do this, becoause of some reasons"},{"id":"otherFeature_scenario2","name":"scenario2","description":"scenario1 for userstory: User A wants to do this, becoause of some reasons"}],"id":"5ecbe192c9919b77e1046474"}
 ```
