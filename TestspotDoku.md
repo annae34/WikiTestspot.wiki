@@ -41,12 +41,15 @@ Host: localhost:8080
 
 ## Save Scenario
 
-sends scenario to the following Endpoint to save in Database: ====
-Endpoint Path Parameter ./api/scenarios/{scenarioId}
+sends scenario to the following Endpoint to save in Database:
+
+### Endpoint Path Parameter
 
 | Parameter    | Description                                        |
 | ------------ | -------------------------------------------------- |
 | `scenarioId` | this API returns the Feature matching the given Id |
+
+/api/scenarios/{scenarioId}
 
 ### Example http-Request and response:
 
@@ -100,35 +103,13 @@ Content-Length: 323
 [{"id":"ThisIsATestScenario_ID_1","userStoryId":"ThisIsTestScenariosUS_ID_1","featureId":"ThisIsATestScenariosFeatId_ID_1","appId":"ThisIsATestScenarioAppId_ID_1","title":"ThisIsATestScenario","role":"User","tags":["wak","login"],"description":"this is a test Scenario within test get by id","modules":[],"deployed":false}]
 ```
 
-\==User Stories === Get by feature Each Feature consists of some User
-Stories which are added by and by. To get all existing User Stories of
-the Feature, there is an Endpoint /api/userstories/{featId}.
+\==User Stories
 
-## Save User Story
+## Get by feature
 
-### Example http-Request and response:
-
-``` http
-POST /api/userstories HTTP/1.1
-Content-Type: application/json;charset=UTF-8
-Content-Length: 299
-Host: localhost:8080
-
-{"id":"ThisIsTestScenariosUS_ID_1","appId":"ThisIsATestScenarioAppId_ID_1","featureId":"ThisIsATestScenariosFeatId_ID_1","title":"Test User Story","role":"User","action":"wants to do somethinng","reason":"to get this result","scenarioRefList":["ThisIsATestScenario_ID_2","ThisIsATestScenario_ID_1"]}
-```
-
-    {"id":"ThisIsTestScenariosUS_ID_1","appId":"ThisIsATestScenarioAppId_ID_1","featureId":"ThisIsATestScenariosFeatId_ID_1","title":"Test User Story","role":"User","action":"wants to do somethinng","reason":"to get this result","scenarioRefList":["ThisIsATestScenario_ID_2","ThisIsATestScenario_ID_1"]}
-
-``` http
-HTTP/1.1 200 OK
-Vary: Origin
-Vary: Access-Control-Request-Method
-Vary: Access-Control-Request-Headers
-Content-Type: application/json;charset=UTF-8
-Content-Length: 299
-
-{"id":"ThisIsTestScenariosUS_ID_1","appId":"ThisIsATestScenarioAppId_ID_1","featureId":"ThisIsATestScenariosFeatId_ID_1","title":"Test User Story","role":"User","action":"wants to do somethinng","reason":"to get this result","scenarioRefList":["ThisIsATestScenario_ID_2","ThisIsATestScenario_ID_1"]}
-```
+Each Feature consists of some User Stories which are added by and by. To
+get all existing User Stories of the Feature, there is an Endpoint
+/api/userstories/{featId}.
 
 ## Get User Story by FeatureID
 
@@ -156,6 +137,32 @@ Content-Type: application/json;charset=UTF-8
 Content-Length: 301
 
 [{"id":"ThisIsTestScenariosUS_ID_1","appId":"ThisIsATestScenarioAppId_ID_1","featureId":"ThisIsATestScenariosFeatId_ID_1","title":"Test User Story","role":"User","action":"wants to do somethinng","reason":"to get this result","scenarioRefList":["ThisIsATestScenario_ID_2","ThisIsATestScenario_ID_1"]}]
+```
+
+## Save User Story
+
+### Example http-Request and response:
+
+``` http
+POST /api/userstories HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Content-Length: 299
+Host: localhost:8080
+
+{"id":"ThisIsTestScenariosUS_ID_1","appId":"ThisIsATestScenarioAppId_ID_1","featureId":"ThisIsATestScenariosFeatId_ID_1","title":"Test User Story","role":"User","action":"wants to do somethinng","reason":"to get this result","scenarioRefList":["ThisIsATestScenario_ID_2","ThisIsATestScenario_ID_1"]}
+```
+
+    {"id":"ThisIsTestScenariosUS_ID_1","appId":"ThisIsATestScenarioAppId_ID_1","featureId":"ThisIsATestScenariosFeatId_ID_1","title":"Test User Story","role":"User","action":"wants to do somethinng","reason":"to get this result","scenarioRefList":["ThisIsATestScenario_ID_2","ThisIsATestScenario_ID_1"]}
+
+``` http
+HTTP/1.1 200 OK
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json;charset=UTF-8
+Content-Length: 299
+
+{"id":"ThisIsTestScenariosUS_ID_1","appId":"ThisIsATestScenarioAppId_ID_1","featureId":"ThisIsATestScenariosFeatId_ID_1","title":"Test User Story","role":"User","action":"wants to do somethinng","reason":"to get this result","scenarioRefList":["ThisIsATestScenario_ID_2","ThisIsATestScenario_ID_1"]}
 ```
 
 ## NOTE: App needs to be updated with the new UserStory id:
